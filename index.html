@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara et Ahmed</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="porte" aria-label="Ouvrir l’invitation">
+  <span class="scene">
+    <img class="battant g" src="images/gauche.webp" alt="">
+    <img class="battant d" src="images/droite.webp" alt="">
+    <img class="fond" src="images/fond.webp" alt="">
+    <b class="g">S</b><b class="d">A</b>
+    <small data-ar="المسوا للدخول">Touchez pour entrer</small>
+  </span>
+</button>
+
+<button id="langue" lang="ar">العربية</button>
+
+<main>
+  <section class="cadre">
+    <div>
+      <p class="arabe" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+      <p data-ar="يسر العائلتين دعوتكم لحضور حفل زفاف">Les deux familles ont la joie de vous inviter au mariage de</p>
+      <h1 data-ar="سارة<br>وأحمد">Sara<br>et Ahmed</h1>
+      <p data-ar="السبت 12 يونيو 2027<br>على الساعة السادسة مساءً">Samedi 12 juin 2027<br>à 18 h</p>
+    </div>
+  </section>
+
+  <section>
+    <img src="images/amariya.webp" alt="Amariya verte et or">
+    <h2 data-ar="برنامج الحفل">Le programme</h2>
+    <p data-ar="18:00 · 💐 استقبال الضيوف<br>19:00 · 👑 دخول العمارية<br>21:00 · 🍽️ العشاء<br>23:00 · 🎂 الحلوى والرقص">18 h · 💐 Accueil des invités<br>19 h · 👑 Entrée dans l’amariya<br>21 h · 🍽️ Dîner<br>23 h · 🎂 Pièce montée et danse</p>
+    <h2 data-ar="موعدنا بعد">Rendez-vous dans</h2>
+    <p id="compte"></p>
+    <p data-ar="في رياض الورود،<br>الدار البيضاء">à Riad des Roses,<br>Casablanca</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Casablanca" target="_blank" rel="noopener" data-ar="عرض المكان على الخريطة">Voir le lieu sur la carte</a>
+  </section>
+
+  <section>
+    <p class="arabe" lang="ar" dir="rtl">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+    <p data-ar="سورة الروم، من الآية 21">Sourate Ar-Rum, extrait du verset 21</p>
+    <h2 data-ar="حضوركم شرف لنا">Votre présence nous honore</h2>
+    <p data-ar="شاركونا فرحة هذا اليوم وكأس أتاي.">Venez partager avec nous la joie de ce jour et un verre de thé.</p>
+    <img src="images/the.webp" alt="Plateau de thé à la menthe et lanternes">
+  </section>
+</main>
+
+<script>
+// Musique facultative : placez un fichier musique.mp3 à côté de cette page
+const audio=new Audio('musique.mp3');
+audio.loop=true;
+porte.onclick=()=>{porte.classList.add('ouverte');audio.play().catch(()=>{})};
+
+// Date du mariage
+const date=new Date('2027-06-12T18:00:00Z');
+function maj(){
+  const s=Math.max(0,Math.floor((date-Date.now())/1000));
+  compte.textContent=document.documentElement.lang==='ar'
+    ?`${Math.floor(s/86400)} يوم، ${Math.floor(s/3600)%24} ساعة، ${Math.floor(s/60)%60} دقيقة، ${s%60} ثانية`
+    :`${Math.floor(s/86400)} j ${Math.floor(s/3600)%24} h ${Math.floor(s/60)%60} min ${s%60} s`;
+}
+// Traduction français / arabe
+const textes=[...document.querySelectorAll('[data-ar]')].map(el=>({el,fr:el.innerHTML}));
+langue.onclick=()=>{
+  const arabe=document.documentElement.lang!=='ar';
+  document.documentElement.lang=arabe?'ar':'fr';
+  document.documentElement.dir=arabe?'rtl':'ltr';
+  textes.forEach(t=>t.el.innerHTML=arabe?t.el.dataset.ar:t.fr);
+  langue.textContent=arabe?'Français':'العربية';
+  maj();
+};
+maj();setInterval(maj,1000);
+</script>
+</body>
+</html>
